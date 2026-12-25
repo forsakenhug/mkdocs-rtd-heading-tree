@@ -1,0 +1,12 @@
+{# RTD sidebar override: visit every page TOC root. #}
+{%- for heading in nav_item.toc.items recursive %}
+    {%- set level = navlevel + loop.depth0 %}
+    {%- if level <= config.theme.navigation_depth %}
+        <li class="toctree-l{{ level }}">
+            <a class="reference internal" href="{% if nav_item != page %}{{ nav_item.url | url }}{% endif %}{{ heading.url }}">{{ heading.title }}</a>
+            {%- if heading.children and level < config.theme.navigation_depth %}
+                <ul>{{ loop(heading.children) }}</ul>
+            {%- endif %}
+        </li>
+    {%- endif %}
+{%- endfor %}
